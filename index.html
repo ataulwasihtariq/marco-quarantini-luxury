@@ -40,7 +40,9 @@ nav.solid{background:rgba(7,11,16,.92);backdrop-filter:blur(10px);padding:.9rem 
 .links{display:flex;gap:2.2rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
 .links a{opacity:.8;transition:opacity .3s,color .3s}.links a:hover{opacity:1;color:var(--gold-soft)}
 .lang{font-size:.68rem;letter-spacing:.2em;color:var(--mist)}
-.lang b{color:var(--gold);font-weight:400}
+.lang{display:flex;align-items:center;gap:0}
+.lang button{background:none;border:0;color:var(--mist);font:inherit;letter-spacing:.2em;cursor:pointer;padding:.7rem .3rem;min-width:40px;min-height:44px;transition:color .3s}
+.lang button:hover{color:var(--ivory)}.lang button.on{color:var(--gold)}
 @media(max-width:900px){.links{display:none}}
 
 /* hero */
@@ -170,7 +172,7 @@ footer a:hover{color:var(--gold)}
     <a href="#editions">Editions</a>
     <a href="#viewing">Private Viewing</a>
   </div>
-  <div class="lang"><b>EN</b> · IT · عربي</div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><span>·</span><button data-l="it">IT</button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -313,7 +315,7 @@ footer a:hover{color:var(--gold)}
     <h2 class="rv">Request a Private Viewing</h2>
     <div class="rule rv"></div>
     <p class="rv" style="color:var(--mist)">In Bologna, Venice or Dubai. Every request is answered personally.</p>
-    <form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you · We will be in touch';">
+    <form class="rv" onsubmit="event.preventDefault();const b=this.querySelector('button');b.dataset.sent=1;b.textContent=document.documentElement.lang==='it'?'Grazie · Vi contatteremo a breve':'Thank you · We will be in touch';">
       <input placeholder="Name" required>
       <input placeholder="Email" type="email" required>
       <select><option>Interest: An original</option><option>A commission</option><option>Atelier Editions</option><option>Dubai presentation 2027</option></select>
@@ -341,12 +343,98 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const lb=document.getElementById('lb');
 document.querySelectorAll('[data-t]').forEach(el=>el.addEventListener('click',()=>{
   lb.querySelector('img').src=el.querySelector('img').src;
-  lb.querySelector('h3').textContent=el.dataset.t;
-  lb.querySelector('.lc div').textContent=el.dataset.m;
+  lb.querySelector('h3').textContent=document.documentElement.lang==='it'?el.dataset.t.split(' · ')[0]:el.dataset.t;
+  lb.querySelector('.lc div').textContent=el.dataset.mm||el.dataset.m;
   lb.classList.add('open');
 }));
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+<script>
+{
+const IT={
+"Concept preview · Not public":"Anteprima · Non pubblica",
+"The Glass":"Il Vetro","Collection":"Collezione","Provenance":"Provenienza","Editions":"Edizioni","Private Viewing":"Visione Privata",
+"Original works in acrylic &amp; hand-worked glass":"Opere originali in acrilico e vetro lavorato a mano",
+"The Sea,<br><em>Beneath Glass.</em>":"Il Mare,<br><em>sotto Vetro.</em>",
+"Each work by Marco Quarantini is a single moment of the Mediterranean, painted by hand and sealed behind textured glass that moves like water. No two surfaces are alike. Few are made each year.":"Ogni opera di Marco Quarantini è un singolo istante del Mediterraneo, dipinto a mano e custodito dietro un vetro materico che si muove come l'acqua. Nessuna superficie è uguale a un'altra. Poche opere nascono ogni anno.",
+"Request a Private Viewing":"Richiedi una Visione Privata","Enter the Collection":"Scopri la Collezione","Scroll":"Scorri",
+"Il Mare sotto Vetro":"The Sea, Beneath Glass",
+"Not a painting of the sea, but the moment <em>light passes through it</em>, and the creature who lives there for a heartbeat.":"Non un dipinto del mare, ma l'istante in cui <em>la luce lo attraversa</em>, e la creatura che vi abita per un battito di cuore.",
+"Bologna · Est. 1999":"Bologna · Dal 1999",
+"The Technique":"La Tecnica","A surface that<br>breathes like water.":"Una superficie che<br>respira come l'acqua.",
+"A self-taught painter from Bologna, Quarantini brings the craft of glass, wood and metal into painting. His subjects are painted in acrylic, then placed behind hand-worked glass plates whose imperfections recreate the movement of the waves. The heavy metal frame completes the object.":"Pittore bolognese autodidatta, Quarantini porta nella pittura il mestiere del vetro, del legno e del metallo. I soggetti sono dipinti in acrilico e collocati dietro lastre di vetro lavorate a mano, le cui imperfezioni ricreano il movimento delle onde. La pesante cornice in metallo completa l'opera.",
+"Critic Vittorio Sgarbi called it <span style=\"font-style:normal\">vetro pulegoso</span>: the bubbled glass of the Venetian masters, here turned into a living sea.":"Il critico Vittorio Sgarbi lo ha definito <span style=\"font-style:normal\">vetro pulegoso</span>: il vetro a bolle dei maestri veneziani, qui trasformato in un mare vivo.",
+"The result changes with the light of the room. At dawn it is the open sea; by evening, a lagoon.":"L'opera cambia con la luce della stanza. All'alba è mare aperto; la sera, una laguna.",
+"<span>1 / 1</span>Every original unique":"<span>1 / 1</span>Ogni originale è unico",
+"<span>25+</span>Years of practice":"<span>25+</span>Anni di ricerca",
+"<span>3</span>Materials: paint, glass, metal":"<span>3</span>Materiali: colore, vetro, metallo",
+"The Collection":"La Collezione","Creatures of the<br>Mediterranean.":"Creature del<br>Mediterraneo.",
+"A selection of available and placed works. Prices are shared privately with collectors on request.":"Una selezione di opere disponibili e già collocate. I prezzi sono comunicati in via riservata ai collezionisti su richiesta.",
+"Signature work":"Opera simbolo","Acrylic behind hand-worked glass · Price on request":"Acrilico dietro vetro lavorato a mano · Prezzo su richiesta",
+"Squalo coda nera<i>Blacktip Shark</i>":"Squalo coda nera","Pesce sarago<i>Seabream</i>":"Pesce sarago","Pesce spada<i>Swordfish</i>":"Pesce spada",
+"Seppia<i>Cuttlefish</i>":"Seppia","Tartaruga<i>Sea Turtle</i>":"Tartaruga","Pesce scorpione<i>Lionfish</i>":"Pesce scorpione","Granchio<i>Crab</i>":"Granchio",
+"Pesce pagliaccio<i>Clownfish</i>":"Pesce pagliaccio","Pesciolino giallo<i>Yellow Fish</i>":"Pesciolino giallo","Cernia dei coralli<i>Coral Grouper</i>":"Cernia dei coralli",
+"Pesce pappagallo<i>Parrotfish</i>":"Pesce pappagallo","Tonno pinna gialla<i>Yellowfin</i>":"Tonno pinna gialla",
+"Private collection":"Collezione privata","Glass &amp; metal":"Vetro e metallo","Glass &amp; wood":"Vetro e legno","On request":"Su richiesta",
+"Ca' Farsetti, Venice":"Ca' Farsetti, Venezia","Exhibited":"Esposta","Panoramic series":"Serie panoramica","Three works · Price on request":"Tre opere · Prezzo su richiesta",
+"Provenance &amp; Recognition":"Provenienza e Riconoscimenti","From the Canal Grande<br>to the Principality.":"Dal Canal Grande<br>al Principato.",
+"A portrait for H.S.H. Prince Albert II":"Un ritratto per S.A.S. il Principe Alberto II",
+"Commissioned personally by the Sovereign Prince of Monaco.":"Commissionato personalmente dal Principe Sovrano di Monaco.",
+"Venice · Biennale season":"Venezia · Stagione della Biennale",
+"Award of the Menotti Art Festival and Quotidiano La Notte for the promotion of culture and the arts, within Spoleto Meeting Art, Biennale special edition.":"Premio Menotti Art Festival e Quotidiano La Notte per la promozione della cultura e delle arti, nell'ambito di Spoleto Meeting Art, Speciale Biennale.",
+"Spoleto Art Festival · International Prize":"Spoleto Art Festival · Premio Internazionale","Visual Arts prize, Spoleto.":"Premio Arti Visive, Spoleto.",
+"Brussels":"Bruxelles","Presented with Spoleto Meeting Art and Regione Abruzzo, May to November 2024.":"Presentato con Spoleto Meeting Art e Regione Abruzzo, da maggio a novembre 2024.",
+"Painting donated to Caritas with Cardinal Matteo Zuppi. Covered by la Repubblica and Il Resto del Carlino.":"Dipinto donato alla Caritas con il Cardinale Matteo Zuppi. Ne hanno scritto la Repubblica e Il Resto del Carlino.",
+"Solo exhibition at Ca' Vendramin Calergi on the Canal Grande. Works also shown at Ca' Farsetti, seat of the City of Venice.":"Mostra personale a Ca' Vendramin Calergi sul Canal Grande. Opere esposte anche a Ca' Farsetti, sede del Comune di Venezia.",
+"Ways to Collect":"Come Collezionare","Rare by nature.":"Rare per natura.",
+"Each glass original takes many weeks to build. To protect their rarity, the studio offers three ways into the world of Marco Quarantini.":"Ogni originale su vetro richiede settimane di lavoro. Per proteggerne la rarità, lo studio offre tre modi per entrare nel mondo di Marco Quarantini.",
+"The Original":"L'Originale","One-of-one works in acrylic and hand-worked glass. A limited number are released each year, offered first to private clients.":"Opere uniche in acrilico e vetro lavorato a mano. Ogni anno ne viene presentato un numero limitato, offerto prima ai clienti privati.",
+"Certificate of authenticity":"Certificato di autenticità","Signed &amp; registered":"Firmata e registrata","Price on request":"Prezzo su richiesta",
+"The Commission":"Su Commissione","A work conceived for one home, yacht or collection: your sea, your creature, your light. By invitation and with a waiting list.":"Un'opera pensata per una casa, uno yacht o una collezione: il vostro mare, la vostra creatura, la vostra luce. Su invito e con lista d'attesa.",
+"Studio consultation":"Consulenza in studio","Delivered &amp; installed":"Consegna e installazione","By appointment":"Su appuntamento",
+"Atelier Editions":"Edizioni d'Atelier","Numbered limited editions on glass, made under the artist's supervision. Signed, never reprinted.":"Edizioni limitate e numerate su vetro, realizzate sotto la supervisione dell'artista. Firmate, mai ristampate.",
+"Numbered series":"Serie numerata","Signed by the artist":"Firmata dall'artista","Coming 2027":"In arrivo nel 2027",
+"Arriving":"In arrivo","Dubai, 2027.":"Dubai, 2027.",
+"A first private presentation in the Emirates, for a small circle of collectors. Invitations are reserved for those who register their interest.":"Una prima presentazione privata negli Emirati, per una ristretta cerchia di collezionisti. Gli inviti sono riservati a chi manifesta il proprio interesse.",
+"Register Interest":"Manifesta Interesse","The Artist":"L'Artista",
+"Born in Bologna, Marco paints from memory: the seas of Sardinia, the light of Monet, the quiet life beneath the surface. His work has been written about by Vittorio Sgarbi and shown in Venice, Brussels and across Italy.":"Nato a Bologna, Marco dipinge dalla memoria: i mari della Sardegna, la luce di Monet, la vita silenziosa sotto la superficie. Di lui ha scritto Vittorio Sgarbi e le sue opere sono state esposte a Venezia, Bruxelles e in tutta Italia.",
+"He works alone, by hand, in his studio in Bologna.":"Lavora da solo, a mano, nel suo studio di Bologna.",
+"By Appointment":"Su Appuntamento","In Bologna, Venice or Dubai. Every request is answered personally.":"A Bologna, Venezia o Dubai. Ogni richiesta riceve una risposta personale.",
+"Interest: An original":"Interesse: un originale","A commission":"Una commissione","Dubai presentation 2027":"Presentazione a Dubai 2027",
+"City: Dubai":"Città: Dubai","Venice":"Venezia","Other":"Altro","Send Request":"Invia Richiesta",
+"Thank you · We will be in touch":"Grazie · Vi contatteremo a breve",
+"© Marco Quarantini · All works are the property of the artist":"© Marco Quarantini · Tutte le opere sono di proprietà dell'artista",
+/* lightbox captions */
+"Acrylic behind hand-worked glass · 120 × 60 cm":"Acrilico dietro vetro lavorato a mano · 120 × 60 cm",
+"2022 · Acrylic on canvas · 50 × 60 cm · Private collection":"2022 · Acrilico su tela · 50 × 60 cm · Collezione privata",
+"Acrylic behind glass · Metal frame":"Acrilico dietro vetro · Cornice in metallo",
+"Exhibited at Ca' Farsetti, Canal Grande, Venice":"Esposta a Ca' Farsetti, Canal Grande, Venezia",
+"2024 · Acrylic behind glass":"2024 · Acrilico dietro vetro","Acrylic behind glass":"Acrilico dietro vetro",
+"Acrylic behind glass · Private collection":"Acrilico dietro vetro · Collezione privata",
+"2022 · Acrylic on canvas · 50 × 60 cm":"2022 · Acrilico su tela · 50 × 60 cm",
+"Panoramic series · Acrylic behind hand-worked glass · 120 × 50 cm":"Serie panoramica · Acrilico dietro vetro lavorato a mano · 120 × 50 cm",
+"Name":"Nome","Message":"Messaggio"
+};
+const SEL='nav .links a, .eyebrow, h1, h2, h3, h4, p, .sig, .btn, .scroll, .ribbon, .meta span, .cap .meta, .tier li, .facts div, option, footer .wrap > div:first-child';
+const els=[...document.querySelectorAll(SEL)].map(e=>[e,e.innerHTML.trim()]);
+const ph=[...document.querySelectorAll('[placeholder]')].map(e=>[e,e.placeholder]);
+const dm=[...document.querySelectorAll('[data-m]')].map(e=>[e,e.dataset.m]);
+const TITLE={en:document.title,it:'Marco Quarantini · Il Mare sotto Vetro'};
+function setLang(l){
+  const t=s=>l==='it'&&IT[s]!==undefined?IT[s]:s;
+  for(const [e,s] of els){if(e.closest('form')&&e.tagName==='BUTTON'&&e.dataset.sent)continue;e.innerHTML=t(s)}
+  for(const [e,s] of ph)e.placeholder=t(s);
+  for(const [e,s] of dm)e.dataset.mm=t(s);
+  document.documentElement.lang=l;document.title=TITLE[l];
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('mq-lang',l)}catch(_){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let start='en';try{start=localStorage.getItem('mq-lang')||(navigator.language||'').slice(0,2)==='it'&&'it'||'en'}catch(_){}
+if(location.hash==='#it')start='it';
+setLang(start);
+}
 </script>
 </body>
 </html>
