@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Quarantini · The Sea, Beneath Glass</title>
+<meta name="description" content="Marco Quarantini. Original works in acrylic and hand-worked glass. Bologna, Venice, Dubai.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070b10; --deep:#0b141c; --panel:#101b25; --line:rgba(201,169,110,.25);
+  --gold:#c9a96e; --gold-soft:#e3cfa3; --ivory:#f3ede2; --mist:#9fb0b8;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:.01em;line-height:1.1}
+h2{font-size:clamp(2.2rem,4.5vw,3.6rem)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+section{padding:clamp(5rem,11vw,9rem) 0}
+.rule{width:56px;height:1px;background:var(--gold);margin:1.6rem 0}
+.center{text-align:center}.center .rule{margin:1.6rem auto}
+
+/* concept ribbon */
+.ribbon{position:fixed;bottom:1rem;left:1rem;z-index:60;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:.45rem .8rem;background:rgba(7,11,16,.8);backdrop-filter:blur(6px)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.4rem clamp(1.25rem,4vw,3rem);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(7,11,16,.92);backdrop-filter:blur(10px);padding:.9rem clamp(1.25rem,4vw,3rem);border-color:var(--line)}
+.brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.32em;text-transform:uppercase}
+.brand small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.5em;color:var(--gold);margin-top:.15rem}
+.links{display:flex;gap:2.2rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+.links a{opacity:.8;transition:opacity .3s,color .3s}.links a:hover{opacity:1;color:var(--gold-soft)}
+.lang{font-size:.68rem;letter-spacing:.2em;color:var(--mist)}
+.lang b{color:var(--gold);font-weight:400}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 0 clamp(4rem,10vh,7rem);overflow:hidden}
+.hero-bg{position:absolute;inset:-4%;background:url(img/hero-water.jpg) center/cover;filter:saturate(.85) brightness(.55);transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,16,.55) 0%,rgba(7,11,16,.1) 40%,rgba(7,11,16,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(3rem,9vw,7.5rem);font-weight:300;margin:1.2rem 0 .6rem}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero .ar{font-family:"Amiri",serif;font-size:1.5rem;color:var(--gold);opacity:.85}
+.hero p.lede{max-width:520px;color:#d6dde0;font-size:1.05rem;margin-top:1.4rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.6rem}
+.btn{display:inline-block;padding:1rem 2.2rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;border:1px solid var(--gold);color:var(--ivory);transition:all .4s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.ghost{border-color:rgba(243,237,226,.35)}
+.btn.ghost:hover{background:var(--ivory);border-color:var(--ivory)}
+.scroll{position:absolute;right:clamp(1.25rem,4vw,3rem);bottom:3rem;z-index:2;writing-mode:vertical-rl;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--mist)}
+
+/* intro */
+.intro p.big{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.35;font-weight:300;max-width:900px;margin:0 auto}
+.intro p.big em{color:var(--gold-soft)}
+.intro .sig{margin-top:2rem;color:var(--mist);font-size:.8rem;letter-spacing:.25em;text-transform:uppercase}
+
+/* technique */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.frame{position:relative}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--line);z-index:-1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.8rem;border-top:1px solid var(--line);padding-top:2rem}
+.facts div span{display:block;font-family:var(--serif);font-size:2.1rem;color:var(--gold-soft)}
+.facts div{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.quote{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--gold-soft);border-left:1px solid var(--gold);padding-left:1.4rem;margin:2rem 0}
+
+/* collection */
+.collection{background:linear-gradient(180deg,var(--ink),var(--deep))}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.head-row p{max-width:420px;color:var(--mist)}
+.feature{position:relative;margin-bottom:5rem;cursor:zoom-in}
+.feature img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.feature .cap{position:absolute;left:0;bottom:0;right:0;padding:2.5rem;background:linear-gradient(0deg,rgba(7,11,16,.9),transparent);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.cap h3{font-size:2.4rem}
+.cap .meta{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem) clamp(1.2rem,2.5vw,2.5rem)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.work{cursor:zoom-in}
+.work .img{overflow:hidden;background:var(--panel)}
+.work img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1s;filter:brightness(.92)}
+.work:hover img{transform:scale(1.05);filter:brightness(1.05)}
+.work h3{font-size:1.55rem;margin-top:1.1rem}
+.work h3 i{font-size:1.05rem;color:var(--mist);margin-left:.4rem}
+.work .meta{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-top:.35rem;border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem}
+.work .meta .st{color:var(--gold)}
+.grid .work:nth-child(3n+2){margin-top:4rem}
+@media(max-width:900px){.grid .work:nth-child(3n+2){margin-top:0}}
+
+/* provenance */
+.provenance{background:var(--deep)}
+.timeline{margin-top:3.5rem;border-top:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:2rem;padding:1.8rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl .y{font-family:var(--serif);font-size:1.6rem;color:var(--gold)}
+.tl h4{font-family:var(--serif);font-weight:400;font-size:1.45rem}
+.tl p{color:var(--mist);font-size:.95rem}
+@media(max-width:760px){.tl{grid-template-columns:1fr;gap:.4rem}}
+
+/* editions */
+.editions{position:relative;overflow:hidden}
+.editions::before{content:"";position:absolute;inset:0;background:url(img/reef.jpg) center/cover;opacity:.12;filter:blur(2px)}
+.tiers{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);padding:2.6rem 2rem;background:rgba(7,11,16,.72);backdrop-filter:blur(4px)}
+.tier .n{font-family:var(--serif);font-size:.95rem;color:var(--gold);letter-spacing:.2em}
+.tier h3{font-size:2rem;margin:.8rem 0 1rem}
+.tier p{color:#c8d1d4;font-size:.95rem}
+.tier ul{list-style:none;margin-top:1.4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.tier li{padding:.55rem 0;border-top:1px solid rgba(255,255,255,.07)}
+
+/* dubai */
+.dubai{text-align:center;background:radial-gradient(ellipse at center,#132330 0%,var(--ink) 70%)}
+.dubai h2{font-size:clamp(2.6rem,6vw,5rem)}
+.dubai .ar{font-family:'Amiri',serif;font-size:2rem;color:var(--gold);margin-top:1rem}
+.dubai p{max-width:640px;margin:1.6rem auto 0;color:var(--mist)}
+
+/* artist */
+.artist img{width:100%;filter:grayscale(.3) contrast(1.05)}
+
+/* contact */
+.contact form{max-width:720px;margin:3rem auto 0;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.contact form .full{grid-column:1/-1}
+.contact input,.contact select,.contact textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ivory);font:inherit;padding:.9rem 0;outline:none}
+.contact select option{background:var(--ink)}
+.contact input::placeholder,.contact textarea::placeholder{color:#6f7f88;letter-spacing:.06em}
+.contact input:focus,.contact textarea:focus{border-color:var(--gold)}
+.contact .btn{background:none;cursor:pointer;justify-self:center;grid-column:1/-1;margin-top:1rem}
+.note{font-size:.78rem;color:var(--mist);margin-top:1.4rem}
+
+footer{border-top:1px solid var(--line);padding:3rem 0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer a:hover{color:var(--gold)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,7,10,.96);display:none;align-items:center;justify-content:center;padding:4vh 4vw;flex-direction:column}
+.lb.open{display:flex}
+.lb img{max-height:80vh;max-width:90vw;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .lc{margin-top:1.4rem;text-align:center}
+.lb .lc h3{font-size:1.8rem}
+.lb .lc div{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);margin-top:.3rem}
+.lb .x{position:absolute;top:1.5rem;right:2rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Concept preview · Not public</div>
+
+<nav id="nav">
+  <a href="#top" class="brand">Marco Quarantini<small>Bologna · Venezia · Dubai</small></a>
+  <div class="links">
+    <a href="#glass">The Glass</a>
+    <a href="#collection">Collection</a>
+    <a href="#provenance">Provenance</a>
+    <a href="#editions">Editions</a>
+    <a href="#viewing">Private Viewing</a>
+  </div>
+  <div class="lang"><b>EN</b> · IT · عربي</div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Original works in acrylic &amp; hand-worked glass</div>
+    <h1 class="rv">The Sea,<br><em>Beneath Glass.</em></h1>
+    <div class="ar rv">البحر تحت الزجاج</div>
+    <p class="lede rv">Each work by Marco Quarantini is a single moment of the Mediterranean, painted by hand and sealed behind textured glass that moves like water. No two surfaces are alike. Few are made each year.</p>
+    <div class="cta-row rv">
+      <a href="#viewing" class="btn">Request a Private Viewing</a>
+      <a href="#collection" class="btn ghost">Enter the Collection</a>
+    </div>
+  </div>
+  <div class="scroll">Scroll</div>
+</header>
+
+<section class="intro center">
+  <div class="wrap">
+    <div class="eyebrow rv">Il Mare sotto Vetro</div>
+    <div class="rule rv"></div>
+    <p class="big rv">Not a painting of the sea, but the moment <em>light passes through it</em>, and the creature who lives there for a heartbeat.</p>
+    <div class="sig rv">Bologna · Est. 1999</div>
+  </div>
+</section>
+
+<section id="glass">
+  <div class="wrap split">
+    <div class="frame rv"><img src="img/stella-marina.jpg" alt="Stella marina by Marco Quarantini, acrylic behind hand-worked glass" loading="lazy"></div>
+    <div>
+      <div class="eyebrow rv">The Technique</div>
+      <h2 class="rv">A surface that<br>breathes like water.</h2>
+      <div class="rule rv"></div>
+      <p class="rv">A self-taught painter from Bologna, Quarantini brings the craft of glass, wood and metal into painting. His subjects are painted in acrylic, then placed behind hand-worked glass plates whose imperfections recreate the movement of the waves. The heavy metal frame completes the object.</p>
+      <p class="quote rv">Critic Vittorio Sgarbi called it <span style="font-style:normal">vetro pulegoso</span>: the bubbled glass of the Venetian masters, here turned into a living sea.</p>
+      <p class="rv" style="color:var(--mist)">The result changes with the light of the room. At dawn it is the open sea; by evening, a lagoon.</p>
+      <div class="facts rv">
+        <div><span>1 / 1</span>Every original unique</div>
+        <div><span>25+</span>Years of practice</div>
+        <div><span>3</span>Materials: paint, glass, metal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">The Collection</div>
+        <h2 class="rv">Creatures of the<br>Mediterranean.</h2>
+      </div>
+      <p class="rv">A selection of available and placed works. Prices are shared privately with collectors on request.</p>
+    </div>
+
+    <figure class="feature rv" data-t="Reef" data-m="Acrylic behind hand-worked glass · 120 × 60 cm">
+      <img src="img/reef.jpg" alt="Reef by Marco Quarantini" loading="lazy">
+      <figcaption class="cap"><div><div class="eyebrow">Signature work</div><h3>Reef</h3></div><div class="meta">Acrylic behind hand-worked glass · Price on request</div></figcaption>
+    </figure>
+
+    <div class="grid">
+      <article class="work rv" data-t="Squalo coda nera · Blacktip Shark" data-m="2022 · Acrylic on canvas · 50 × 60 cm · Private collection"><div class="img"><img src="img/squalo.jpg" alt="Squalo coda nera" loading="lazy"></div><h3>Squalo coda nera<i>Blacktip Shark</i></h3><div class="meta"><span>2022 · 50 × 60 cm</span><span class="st">Private collection</span></div></article>
+      <article class="work rv" data-t="Pesce sarago · White Seabream" data-m="Acrylic behind glass · Metal frame"><div class="img"><img src="img/sarago.jpg" alt="Pesce sarago" loading="lazy"></div><h3>Pesce sarago<i>Seabream</i></h3><div class="meta"><span>Glass &amp; metal</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Pesce spada · Swordfish" data-m="Acrylic behind glass · Metal frame"><div class="img"><img src="img/pesce-spada.jpg" alt="Pesce spada" loading="lazy"></div><h3>Pesce spada<i>Swordfish</i></h3><div class="meta"><span>Glass &amp; metal</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Seppia · Cuttlefish" data-m="Exhibited at Ca' Farsetti, Canal Grande, Venice"><div class="img"><img src="img/seppia.jpg" alt="Seppia" loading="lazy"></div><h3>Seppia<i>Cuttlefish</i></h3><div class="meta"><span>Ca' Farsetti, Venice</span><span class="st">Exhibited</span></div></article>
+      <article class="work rv" data-t="Tartaruga · Sea Turtle" data-m="2024 · Acrylic behind glass"><div class="img"><img src="img/tartaruga.jpg" alt="Tartaruga" loading="lazy"></div><h3>Tartaruga<i>Sea Turtle</i></h3><div class="meta"><span>2024</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Pesce scorpione · Lionfish" data-m="Acrylic behind glass · Metal frame"><div class="img"><img src="img/scorpione.jpg" alt="Pesce scorpione" loading="lazy"></div><h3>Pesce scorpione<i>Lionfish</i></h3><div class="meta"><span>Glass &amp; metal</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Granchio · Crab" data-m="2024 · Acrylic behind glass"><div class="img"><img src="img/granchio.jpg" alt="Granchio" loading="lazy"></div><h3>Granchio<i>Crab</i></h3><div class="meta"><span>2024</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Pesce pagliaccio · Clownfish" data-m="Acrylic behind glass"><div class="img"><img src="img/pesce-pagliaccio.jpg" alt="Pesce pagliaccio" loading="lazy"></div><h3>Pesce pagliaccio<i>Clownfish</i></h3><div class="meta"><span>Glass &amp; wood</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Pesciolino giallo · Little Yellow Fish" data-m="Acrylic behind glass · Private collection"><div class="img"><img src="img/pesciolino-giallo.jpg" alt="Pesciolino giallo" loading="lazy"></div><h3>Pesciolino giallo<i>Yellow Fish</i></h3><div class="meta"><span>Glass &amp; metal</span><span class="st">Private collection</span></div></article>
+      <article class="work rv" data-t="Cernia dei coralli · Coral Grouper" data-m="2022 · Acrylic on canvas · 50 × 60 cm"><div class="img"><img src="img/cernia.jpg" alt="Cernia dei coralli" loading="lazy"></div><h3>Cernia dei coralli<i>Coral Grouper</i></h3><div class="meta"><span>2022 · 50 × 60 cm</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Pesce pappagallo · Parrotfish" data-m="Acrylic behind glass"><div class="img"><img src="img/pesce-pappagallo.jpg" alt="Pesce pappagallo" loading="lazy"></div><h3>Pesce pappagallo<i>Parrotfish</i></h3><div class="meta"><span>Glass &amp; wood</span><span class="st">On request</span></div></article>
+      <article class="work rv" data-t="Tonno pinna gialla · Yellowfin Tuna" data-m="Acrylic behind glass"><div class="img"><img src="img/tonno.jpg" alt="Tonno pinna gialla" loading="lazy"></div><h3>Tonno pinna gialla<i>Yellowfin</i></h3><div class="meta"><span>Glass &amp; wood</span><span class="st">On request</span></div></article>
+    </div>
+
+    <figure class="feature rv" style="margin:6rem 0 0" data-t="Acquario" data-m="Panoramic series · Acrylic behind hand-worked glass · 120 × 50 cm">
+      <img src="img/acquario-3.jpg" alt="Acquario by Marco Quarantini" loading="lazy">
+      <figcaption class="cap"><div><div class="eyebrow">Panoramic series</div><h3>Acquario</h3></div><div class="meta">Three works · Price on request</div></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="provenance" id="provenance">
+  <div class="wrap">
+    <div class="eyebrow rv">Provenance &amp; Recognition</div>
+    <h2 class="rv">From the Canal Grande<br>to the Principality.</h2>
+    <div class="timeline">
+      <div class="tl rv"><div class="y">Monaco</div><h4>A portrait for H.S.H. Prince Albert II</h4><p>Commissioned personally by the Sovereign Prince of Monaco.</p></div>
+      <div class="tl rv"><div class="y">2024</div><h4>Venice · Biennale season</h4><p>Award of the Menotti Art Festival and Quotidiano La Notte for the promotion of culture and the arts, within Spoleto Meeting Art, Biennale special edition.</p></div>
+      <div class="tl rv"><div class="y">2024</div><h4>Spoleto Art Festival · International Prize</h4><p>Visual Arts prize, Spoleto.</p></div>
+      <div class="tl rv"><div class="y">2024</div><h4>Brussels</h4><p>Presented with Spoleto Meeting Art and Regione Abruzzo, May to November 2024.</p></div>
+      <div class="tl rv"><div class="y">2024</div><h4>“Pesca Miracolosa” · Bologna</h4><p>Painting donated to Caritas with Cardinal Matteo Zuppi. Covered by la Repubblica and Il Resto del Carlino.</p></div>
+      <div class="tl rv"><div class="y">Venezia</div><h4>“Nuotando nel mare della vita”</h4><p>Solo exhibition at Ca' Vendramin Calergi on the Canal Grande. Works also shown at Ca' Farsetti, seat of the City of Venice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="editions" id="editions">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow rv">Ways to Collect</div>
+      <h2 class="rv">Rare by nature.</h2>
+      <div class="rule rv"></div>
+      <p class="rv" style="max-width:620px;margin:0 auto;color:var(--mist)">Each glass original takes many weeks to build. To protect their rarity, the studio offers three ways into the world of Marco Quarantini.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier rv"><div class="n">I</div><h3>The Original</h3><p>One-of-one works in acrylic and hand-worked glass. A limited number are released each year, offered first to private clients.</p><ul><li>Certificate of authenticity</li><li>Signed &amp; registered</li><li>Price on request</li></ul></div>
+      <div class="tier rv"><div class="n">II</div><h3>The Commission</h3><p>A work conceived for one home, yacht or collection: your sea, your creature, your light. By invitation and with a waiting list.</p><ul><li>Studio consultation</li><li>Delivered &amp; installed</li><li>By appointment</li></ul></div>
+      <div class="tier rv"><div class="n">III</div><h3>Atelier Editions</h3><p>Numbered limited editions on glass, made under the artist's supervision. Signed, never reprinted.</p><ul><li>Numbered series</li><li>Signed by the artist</li><li>Coming 2027</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="dubai">
+  <div class="wrap">
+    <div class="eyebrow rv">Arriving</div>
+    <h2 class="rv">Dubai, 2027.</h2>
+    <div class="ar rv">دبي ٢٠٢٧</div>
+    <p class="rv">A first private presentation in the Emirates, for a small circle of collectors. Invitations are reserved for those who register their interest.</p>
+    <div class="cta-row rv" style="justify-content:center"><a href="#viewing" class="btn">Register Interest</a></div>
+  </div>
+</section>
+
+<section class="artist">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow rv">The Artist</div>
+      <h2 class="rv">Marco Quarantini</h2>
+      <div class="rule rv"></div>
+      <p class="rv">Born in Bologna, Marco paints from memory: the seas of Sardinia, the light of Monet, the quiet life beneath the surface. His work has been written about by Vittorio Sgarbi and shown in Venice, Brussels and across Italy.</p>
+      <p class="rv" style="margin-top:1rem;color:var(--mist)">He works alone, by hand, in his studio in Bologna.</p>
+    </div>
+    <div class="frame rv"><img src="img/artist.jpg" alt="Marco Quarantini with his self-portrait" style="aspect-ratio:auto" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="contact center" id="viewing">
+  <div class="wrap">
+    <div class="eyebrow rv">By Appointment</div>
+    <h2 class="rv">Request a Private Viewing</h2>
+    <div class="rule rv"></div>
+    <p class="rv" style="color:var(--mist)">In Bologna, Venice or Dubai. Every request is answered personally.</p>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you · We will be in touch';">
+      <input placeholder="Name" required>
+      <input placeholder="Email" type="email" required>
+      <select><option>Interest: An original</option><option>A commission</option><option>Atelier Editions</option><option>Dubai presentation 2027</option></select>
+      <select><option>City: Dubai</option><option>Bologna</option><option>Venice</option><option>Other</option></select>
+      <textarea class="full" rows="3" placeholder="Message"></textarea>
+      <button class="btn" type="submit">Send Request</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© Marco Quarantini · All works are the property of the artist</div>
+    <div><a href="https://www.instagram.com/marcoquarantini_arte/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/marcoquarantiniarte" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><div class="x">Close</div><img alt=""><div class="lc"><h3></h3><div></div></div></div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb');
+document.querySelectorAll('[data-t]').forEach(el=>el.addEventListener('click',()=>{
+  lb.querySelector('img').src=el.querySelector('img').src;
+  lb.querySelector('h3').textContent=el.dataset.t;
+  lb.querySelector('.lc div').textContent=el.dataset.m;
+  lb.classList.add('open');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
